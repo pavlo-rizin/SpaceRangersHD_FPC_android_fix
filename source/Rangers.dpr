@@ -530,7 +530,9 @@ begin
   // The executable can live in an app bundle; resources are selected explicitly.
   for ArgumentIndex := 1 to ParamCount do
     if Copy(ParamStr(ArgumentIndex), 1, 11) = '--game-dir=' then
-      SetGameDirectory(UTF8Decode(Copy(ParamStr(ArgumentIndex), 12, MaxInt)));
+      SetGameDirectory(UTF8Decode(Copy(ParamStr(ArgumentIndex), 12, MaxInt)))
+    else if (ParamStr(ArgumentIndex) = '--game-dir') and (ArgumentIndex < ParamCount) then
+      SetGameDirectory(UTF8Decode(ParamStr(ArgumentIndex + 1)));
   Randomize;
   Attempt := 0;
   repeat
