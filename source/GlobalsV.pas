@@ -83,7 +83,7 @@ type
 
 var
 
-  DumpLoadedConfig: Boolean = False;
+  DumpLoadedConfig: Boolean = True;
 
   HalfGovAnim: Boolean = False;
 
