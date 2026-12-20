@@ -2600,7 +2600,7 @@ begin
     until Index >= CountDelimitedPartsW(ModNames, ',');
   end;
   if DumpLoadedConfig then
-    MainDataConfig.SaveTextFile('Main.txt', False, True);
+    MainDataConfig.SaveTextFile(PWideChar(NativeGamePath('Main.txt')), False, True);
   LanguageDataConfig := TBlockParEC.Create;
   LoadBlockDatConfig(LanguageDataConfig, 'CFG\' + LanguageInstallConfig.GetParam('Lang') + '\Lang.dat');
   Index := 0;
@@ -2623,7 +2623,7 @@ begin
     until Index >= CountDelimitedPartsW(ModNames, ',');
   end;
   if DumpLoadedConfig then
-    LanguageDataConfig.SaveTextFile('Lang.txt', False, True);
+    LanguageDataConfig.SaveTextFile(PWideChar(NativeGamePath('Lang.txt')), False, True);
   CacheDataRoot := TDataEC.Create;
   LoadCacheDatConfig(CacheDataRoot, 'CFG\CacheData.dat');
   Index := 0;
@@ -2648,7 +2648,7 @@ begin
   begin
     Block := TBlockParEC.Create;
     CacheDataRoot.WriteToBlock(Block);
-    Block.SaveTextFile('CacheData.txt', False, True);
+    Block.SaveTextFile(PWideChar(NativeGamePath('CacheData.txt')), False, True);
     Block.Free;
   end;
   if HasOverrides and (ModNames = '') then
